@@ -1,0 +1,6 @@
+{
+  "versionNumber": 1,
+  "name": "reading_the_air_transfer",
+  "description": "Few-shot high-context Japanese intent inference.",
+  "definition": "@kbench.task(name=\"reading_the_air_transfer\")\ndef reading_the_air_transfer(\n    llm,\n    exemplars_json: str,\n    test_scenario: str,\n    test_question: str,\n    gold_answer: str,\n    gold_intent: str,\n) -> bool:\n    \"\"\"Few-shot high-context Japanese intent inference.\"\"\"\n\n    prompt = build_few_shot_prompt(exemplars_json, test_scenario, test_question)\n    response: ReadingTheAirAnswer = llm.prompt(prompt, schema=ReadingTheAirAnswer)\n\n    predicted_intent = normalise_intent(response.latent_intent)\n    gold_canonical = normalise_intent(gold_intent)\n    intent_ok = predicted_intent == gold_canonical\n\n    kbench.assertions.assert_true(\n        intent_ok,\n        expectation=f\"Latent intent should be '{gold_canonical}', got '{predicted_intent}'\",\n    )\n\n    return intent_ok\n"
+}
