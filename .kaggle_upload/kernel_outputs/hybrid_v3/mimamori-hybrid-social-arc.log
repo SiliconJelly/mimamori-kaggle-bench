@@ -1,0 +1,53 @@
+[{"stream_name":"stderr","time":6.44144911,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":6.44151238,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":6.441516146,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":6.441518588,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":7.03368117,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.033707252,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.033710635,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.033713184,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":11.74990314,"data":"   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 320.5/320.5 kB 10.6 MB/s eta 0:00:00\n"}
+,{"stream_name":"stdout","time":11.773038589,"data":"   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 102.6/102.6 kB 8.4 MB/s eta 0:00:00\n"}
+,{"stream_name":"stdout","time":11.795285846,"data":"   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 71.0/71.0 kB 6.1 MB/s eta 0:00:00\n"}
+,{"stream_name":"stdout","time":11.952059592,"data":"   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 320.5/320.5 kB 10.6 MB/s eta 0:00:00\n"}
+,{"stream_name":"stdout","time":11.952088846,"data":"   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 102.6/102.6 kB 8.4 MB/s eta 0:00:00\n"}
+,{"stream_name":"stdout","time":11.95209689,"data":"   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 71.0/71.0 kB 6.1 MB/s eta 0:00:00\n"}
+,{"stream_name":"stdout","time":12.270426474,"data":"   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 46.2/46.2 MB 41.0 MB/s eta 0:00:00\n"}
+,{"stream_name":"stdout","time":12.472219141,"data":"   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 46.2/46.2 MB 41.0 MB/s eta 0:00:00\n"}
+,{"stream_name":"stderr","time":15.976092202,"data":"ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\n"}
+,{"stream_name":"stderr","time":15.976119476000001,"data":"bigframes 2.35.0 requires google-cloud-bigquery-storage\u003c3.0.0,\u003e=2.30.0, which is not installed.\n"}
+,{"stream_name":"stderr","time":15.976131958,"data":"google-adk 1.25.1 requires google-cloud-bigquery-storage\u003e=2.0.0, which is not installed.\n"}
+,{"stream_name":"stderr","time":16.178616869,"data":"ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\n"}
+,{"stream_name":"stderr","time":16.178644938,"data":"bigframes 2.35.0 requires google-cloud-bigquery-storage\u003c3.0.0,\u003e=2.30.0, which is not installed.\n"}
+,{"stream_name":"stderr","time":16.178651439,"data":"google-adk 1.25.1 requires google-cloud-bigquery-storage\u003e=2.0.0, which is not installed.\n"}
+,{"stream_name":"stderr","time":16.178669274,"data":"\n"}
+,{"stream_name":"stderr","time":16.178673558,"data":"ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\n"}
+,{"stream_name":"stderr","time":16.178678315,"data":"bigframes 2.35.0 requires google-cloud-bigquery-storage\u003c3.0.0,\u003e=2.30.0, which is not installed.\n"}
+,{"stream_name":"stderr","time":16.178682902,"data":"google-adk 1.25.1 requires google-cloud-bigquery-storage\u003e=2.0.0, which is not installed.\n"}
+,{"stream_name":"stderr","time":24.840957611,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":24.840995297,"data":"  File \"\u003cstring\u003e\", line 1, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":24.841003376,"data":"  File \"/usr/local/lib/python3.12/dist-packages/papermill/execute.py\", line 131, in execute_notebook\n"}
+,{"stream_name":"stderr","time":24.841084296,"data":"    raise_for_execution_errors(nb, output_path)\n"}
+,{"stream_name":"stderr","time":24.841227879,"data":"  File \"/usr/local/lib/python3.12/dist-packages/papermill/execute.py\", line 251, in raise_for_execution_errors\n"}
+,{"stream_name":"stderr","time":24.841299033,"data":"    raise error\n"}
+,{"stream_name":"stderr","time":24.841453082,"data":"papermill.exceptions.PapermillExecutionError: \n"}
+,{"stream_name":"stderr","time":24.841465659,"data":"---------------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":24.841470709,"data":"Exception encountered at \"In [1]\":\n"}
+,{"stream_name":"stderr","time":24.841475371,"data":"---------------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":24.841480354,"data":"ModuleNotFoundError                       Traceback (most recent call last)\n"}
+,{"stream_name":"stderr","time":24.841484956,"data":"/tmp/ipykernel_24/1642830053.py in \u003ccell line: 0\u003e()\n"}
+,{"stream_name":"stderr","time":24.841490027,"data":"     18         break\n"}
+,{"stream_name":"stderr","time":24.841494934,"data":"     19 \n"}
+,{"stream_name":"stderr","time":24.841499692,"data":"---\u003e 20 from src.tasks.hybrid_social_arc import hybrid_social_arc\n"}
+,{"stream_name":"stderr","time":24.841504972,"data":"\n"}
+,{"stream_name":"stderr","time":24.841509942,"data":"ModuleNotFoundError: No module named 'src'\n"}
+,{"stream_name":"stderr","time":24.841515044,"data":"\n"}
+,{"stream_name":"stderr","time":26.959503947,"data":"/usr/local/lib/python3.12/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":26.959537627,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":27.107293817,"data":"/usr/local/lib/python3.12/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":27.107320805,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":27.712789976,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":28.001495399,"data":"[NbConvertApp] Writing 71954 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":30.364848379,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":31.160931281,"data":"[NbConvertApp] Writing 330288 bytes to __results__.html\n"}
+]

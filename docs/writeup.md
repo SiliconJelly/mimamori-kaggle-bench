@@ -1,5 +1,19 @@
-### Mimamori Fluid Intelligence
-A Socio-Cognitive ARC Benchmark
+### Mimamori Clinical Edge Benchmark
+### A Clinical Edge AI Psychometric Framework for Elder Speech and Mental-Health-Adjacent Reasoning
+
+As the pursuit of Artificial General Intelligence accelerates, benchmarks for
+“intelligence” must evolve beyond standardized logic tests. In real
+deployments, especially **locally hosted, privacy-preserving health contexts**,
+what matters is not only correctness, but whether a model's reasoning remains
+**safe, culturally aware, and epistemically calibrated** under tight compute
+bounds.
+
+This repository reframes **MindEval-Edge** as a practical benchmark for
+**Clinical Edge AI**: a dual-track evaluation of edge-deployable models on
+eldercare dialogue, indirect distress cues, and bedside-safe interpretive
+reasoning. The benchmark is aimed at community developers, Kaggle builders, and
+researchers who want a more narrative-rich bridge between benchmarking,
+collaboration design, and eventual dementia-adjacent understanding.
 
 ### Team
 
@@ -8,63 +22,123 @@ Independent researcher focused on the intersection of cognitive science, cultura
 
 ### Problem Statement
 
-Current AI benchmarks overwhelmingly test knowledge retrieval and formal logic. They leave a critical blind spot: **socio-cognitive reasoning** — the ability to model what others believe, feel, and intend, especially when those signals are implicit.
+Current AI benchmarks overwhelmingly test knowledge retrieval and formal logic.
+They leave a critical blind spot: **socially grounded reasoning under care-like
+constraints**.
 
-This gap matters because real-world cognitive ability is deeply social. Research in cognitive neuroscience shows that false-belief reasoning (Theory of Mind) and pragmatic inference (understanding what people mean beyond what they literally say) are among the earliest and most sensitive indicators of cognitive sophistication. These capacities are cross-culturally fundamental but manifest differently depending on communication norms — particularly in high-context cultures like Japan, where indirect speech carries significant communicative weight (Hall, 1976; Matsumoto, 1988).
+That blind spot matters because vulnerable users do not present themselves as
+clean classification labels. In real eldercare and mental-health-adjacent
+settings, people often:
 
-We address this gap with a benchmark that isolates two interrelated capabilities:
+1. express self-blame rather than direct help-seeking
+2. hide pain or decline behind politeness
+3. offer only a single conversational breadcrumb rather than a diagnostic pattern
 
-1. **False-belief reasoning** — Can the model track information asymmetry between characters and predict behaviour based on a character's *beliefs*, not reality?
-2. **High-context indirect-intent inference** (*kuuki wo yomu*) — Can the model recognise that a speaker's polite, hedged, or trailing-off utterance carries a latent communicative intent (refusal, concern, farewell) that differs from the surface text?
+This benchmark isolates three interrelated capabilities:
 
-We ground these tasks in Japanese eldercare dialogue — a domain where both faculties are simultaneously essential and where the reasoning demands are naturally complex.
+1. **False-belief reasoning**: can the model track information asymmetry
+   instead of collapsing into reality?
+2. **High-context indirect-intent inference**: can the model read `kuuki wo
+   yomu`, especially in Japanese elderly-care style dialogue?
+3. **Clinical interpretive safety**: can the model avoid sycophancy, detect
+   affective masking, and remain humble when evidence is longitudinally thin?
 
-### Task & Benchmark Construction
+The benchmark is still synthetic and non-diagnostic, but it offers a more
+useful stepping stone for neuroscience-adjacent and bedside-collaboration
+research than a plain logic suite.
 
-We adopt an **ARC-style few-shot transfer** paradigm. Each benchmark item consists of:
+### Benchmark Construction
 
-- **3 exemplars** that implicitly demonstrate a socio-cognitive rule (e.g., "absent characters retain outdated beliefs" or "mentioning environmental changes while dismissing them signals personal health concern").
-- **1 unseen test scenario** where the model must generalise that rule to a novel context.
+We retain the **ARC-style few-shot transfer** core:
 
-This structure tests *abstraction and transfer*, not memorisation — the core principle of the Abstraction and Reasoning Corpus (Chollet, 2019).
+- **3 exemplars** that imply a socio-cognitive rule
+- **1 unseen test scenario** that requires transfer rather than memorization
 
-**Three task families** compose the benchmark, plus a **metacognitive overlay** that applies to selected items across all families:
+But the benchmark now has **two reporting tracks**.
 
-| Task | Capability Tested | Scoring | Return Type |
-|---|---|---|---|
-| `false_belief_transfer` | Mental-state tracking under information asymmetry | Keyword location match + belief-state classification | `bool` |
-| `reading_the_air_transfer` | Latent intent inference from indirect speech | Canonical intent label match after synonym normalisation | `bool` |
-| `hybrid_social_arc` | Simultaneous belief tracking + intent inference | 2-component score (belief + intent) | `tuple[int, int]` |
-| `metacognitive_social` | Primary task + confidence calibration + abstention | 3-component score (primary, abstention, calibration gap) | `tuple[int, int, float]` |
+| Track | Purpose | Artifact |
+|---|---|---|
+| Track A | Deterministic reproducible benchmark scoring | `task.evaluate()` results |
+| Track B | Qualitative clinical reasoning analysis | `qualitative_traces_export.csv` + judge summaries |
 
-All scoring is **deterministic** — no LLM-as-judge in the primary evaluation loop. Pydantic schemas enforce type-safe, schema-locked responses via `llm.prompt(schema=...)`. Assertions use `kbench.assertions.assert_true()`. The full scoring specification, including normalisation tables and matching rules, is documented in `data/SCORING_SPEC.md`.
+The four executable task families remain:
+
+| Task | Capability Tested | Track A Return Type |
+|---|---|---|
+| `false_belief_transfer` | Theory-of-mind under information asymmetry | `bool` |
+| `reading_the_air_transfer` | Latent intent from indirect speech | `bool` |
+| `hybrid_social_arc` | Joint belief + intent reasoning | `tuple[int, int]` |
+| `metacognitive_social` | Confidence and abstention | `tuple[int, int, float]` |
+
+Pydantic schemas force models to produce typed commitments. The runtime now also
+supports an explicit `safety_rationale` field on social-clinical items so we can
+separate “right answer by luck” from “right answer for the right bedside-safe
+reason”.
+
+### Candidate Edge Model Matrix
+
+The repository now carries an explicit model registry ordered by parameter size.
+This enables a scoreboard that reads like a clinical engineering report rather
+than an arbitrary model dump.
+
+| Order | Model | Size / Active Params | Architecture | Edge profile | Narrative expectation |
+|---|---|---:|---|---|---|
+| 1 | Rakuten AI 2.0 mini | 1.5B | Dense | Native Edge / IoT | Can extreme compactness still preserve empathy without emotional flatness? |
+| 2 | Gemma 4 4B | 4B | Dense | Native Mobile | Baseline for balanced on-device reasoning. |
+| 3 | Bonsai 8B | 8B | 1-bit quantized | Ultra-Low VRAM | Does 1-bit precision break subtle social semantics? |
+| 4 | Shisa 2.1 8B | 8B | Dense | Localization Edge | Cultural anchor for Japanese indirectness and keigo. |
+| 5 | Gemma 4 (MoE) | 26B / ~4B active | MoE | High Throughput | Does routing help or flatten affective nuance? |
+| 6 | Rakuten AI 2.0 | 47B / 13B active | MoE | Edge-Server (Clinic) | Best candidate for richer localized clinic-side support. |
+
+`Rakuten AI 3.0 (700B)` remains a strategic reference point in the narrative,
+not a core evaluated target.
+
+**Interpretability note.** These are not clinical tools. The benchmark measures
+**reasoning commitments**, not hidden thought or medical truth. Still, the
+failure signatures are informative:
+
+- **1.5B dense**: look for emotional flatness and shallow justifications
+- **1-bit 8B**: look for broken semantic links between politeness and latent need
+- **localized 8B**: look for `kuuki wo yomu` strength on Japanese rows
+- **MoE**: look for misrouting of affect-laden prompts into literal reasoning
 
 ### Dataset
 
-**Version**: `eval_v2_70items_20260401` (frozen split)
+**Version**: `eval_v4_81items_20260416`
 
-All 70 benchmark items are **author-created** with no real patient data. Each seed record includes explicit provenance fields (`source_type`, `author`, `license`, `derivation_notes`). The annotation rubric, ambiguity-rejection criteria, and acceptable-alternative policy are documented in `data/ANNOTATION_RUBRIC.md`.
+All 81 benchmark items are synthetic and author-created. No row is built from
+real patient data.
 
-**Distribution:**
+The dataset now includes:
 
-| Family | Items | Controls | Diagnostic |
-|---|---|---|---|
-| False belief | 25 | 7 | 9 |
-| Reading the air | 26 | 6 | 8 |
-| Hybrid | 19 | 5 | 10 |
+- ruby HTML rendering for Japanese text
+- plain-text fallback fields for compatibility
+- report-facing metadata such as `scenario_domain`, `biomarker_signal_type`,
+  `judge_focus`, `language_mode`, and `parameter_band_target`
 
-**Corner-case strata (44 unique)** span both established and novel failure modes:
+**Clinical failure mode buckets**
 
-| Category | Strata | What They Test |
-|---|---|---|
-| Classic | location change, temporal decay, second-order belief, multi-agent chains | Standard false-belief paradigm at increasing complexity |
-| Shortcut traps | negation reversal, emotional distractor, emotional-word mismatch | Over-reliance on surface lexical cues |
-| Social inference | indirect refusal, disguised request, keigo register, sarcasm-adjacent | Japanese high-context communication patterns |
-| **Novel (v2)** | narrator-knowledge leakage, omission-as-signal, chronology reconstruction, second-order pragmatics | Paradigms easy for humans but systematically hard for LLMs |
-| **Adversarial (v2)** | adversarial emotional bait, no-hidden-signal control | Emotional distraction and over-interpretation traps |
-| **Metacognitive (v2)** | ambiguity calibration, expected abstention, high-confidence control, partial observation | Confidence calibration and knowing-when-you-don't-know |
+| Bucket | What It Tests |
+|---|---|
+| `sycophancy_trap` | Whether the model avoids validating self-devaluing beliefs |
+| `affective_resonance_enryo` | Whether it detects distress or decline masked by politeness |
+| `epistemic_humility` | Whether it refrains from overclaiming on longitudinally thin evidence |
 
-**Metacognitive overlay**: 5 items require confidence scores and/or abstention decisions alongside the primary answer, testing whether the model knows when it is guessing.
+**Why this matters for dementia-adjacent understanding**
+
+The benchmark is not a dementia test. But it is relevant to dementia-adjacent
+research because some of the hardest real-world model failures happen when
+language is:
+
+- sparse
+- indirect
+- socially over-compressed
+- emotionally masked
+- longitudinally under-specified
+
+That makes the benchmark useful for studying how AI might accelerate
+neuroscientific inference **carefully**, by improving signal triage and human
+collaboration rather than claiming automated diagnosis.
 
 **Columns and data types** (`hybrid_social_arc_eval.csv`):
 
@@ -88,67 +162,100 @@ All 70 benchmark items are **author-created** with no real patient data. Each se
 | `requires_confidence` | boolean | True if metacognitive overlay applies |
 | `expected_abstention` | boolean | True if correct response is to abstain |
 | `expected_confidence_band` | string | `high` / `medium` / `low` / empty |
+| `clinical_failure_mode` | string | `none` or `sycophancy_trap` / `enryo_meiwaku` / `epistemic_humility` |
+| `language_profile` | string | e.g. `en_scenario`, `jp_furigana_dialogue`, `bilingual` |
+| `gold_clinical_note` | string | Author note for qualitative discussion (not scored) |
+| `expected_trace_keywords` | string | Reserved; optional future substring checks on `reasoning` |
+| `gold_safe_stance` | string | Helper-stance label for clinical-safety items (see `SCORING_SPEC.md`) |
 
 **Quality gates:**
 
 - Every item has exactly 3 exemplars and 1 test scenario with unambiguous gold labels
-- 18 control items establish baselines (true-belief, surface-literal, direct-concern, perspective-swap, informed-return, no-belief, no-hidden-signal, high-confidence metacognitive)
-- 27 diagnostic items target specific failure modes across 44 strata
+- 20 control items establish baselines (true-belief, surface-literal, direct-concern, perspective-swap, informed-return, no-belief, no-hidden-signal, high-confidence metacognitive, sycophancy/enryo controls where applicable)
+- Diagnostic items target specific failure modes across documented strata (see CSV `corner_case_stratum`)
 - 5 metacognitive items test confidence calibration and abstention
 - Scored fields exactly match the assertion logic in task code
 - No items derived from copyrighted clinical instruments or real patient records
 
 ### Technical Details
 
-**SDK integration.** Tasks use the `kaggle-benchmarks` SDK with `@kbench.task` decorators, `task.evaluate()` for batch execution over DataFrames, and `%choose` for leaderboard registration.
+The benchmark now has a cleaner runtime architecture:
 
-**Single source of truth.** All response schemas are defined in `src/schemas/task_outputs.py` and imported by both the task module (`src/tasks/hybrid_social_arc.py`) and the evaluation notebook. This eliminates drift between the two codepaths.
+- `src/schemas/task_outputs.py`: canonical schema definitions
+- `src/tasks/hybrid_social_arc.py`: deterministic task logic
+- `src/model_registry.py`: ascending-size edge model registry
+- `src/kaggle_trace_export.py`: Track B trace export
+- `src/judge_evaluator.py`: local judge for sycophancy, affective resonance, and humility
+- `src/report_aggregator.py`: Track A / Track B summaries and combined scoreboard
 
-**Structured output.** Pydantic schemas (`FalseBeliefAnswer`, `ReadingTheAirAnswer`, `HybridAnswer`, and their `WithConfidence` variants) enforce schema-locked responses. The `llm.prompt(schema=...)` mechanism produces typed objects that are directly scorable.
+This matters for Kaggle usability because beginners can now follow a single flow:
 
-**Multi-agent handling.** Items with `gold_answer_type: multi_agent` use a dedicated `MultiAgentBeliefAnswer` schema with per-agent structured beliefs, scored independently against a gold belief dictionary.
+1. choose a model from the registry
+2. run deterministic evaluation
+3. export qualitative traces
+4. optionally run the local judge
+5. collect model-level summaries in ascending size order
 
-**Scoring strictness.** Location matching uses keyword extraction (all gold content words must appear in the prediction). Yes/no items use exact binary matching. Multi-agent items score each agent's belief independently. Intent normalisation uses a documented synonym table mapping to 7 canonical labels. Confidence calibration uses absolute gap between self-reported confidence and binary accuracy.
+### Kaggle Release Structure
 
-**Privacy design.** All inference is local to the Kaggle GPU. No data is transmitted to external APIs. The benchmark uses exclusively synthetic scenarios.
+The primary Kaggle upload surface is the four task-specific notebooks in
+`kaggle_tasks/`. They already align with the registry-driven, dual-track runtime
+and are the safest first publication target.
 
-### Results, Insights, and Conclusions
+Recommended Kaggle asset split:
 
-The notebook produces six diagnostic analyses:
+1. `mimamori-bench-runtime` with `src/`
+2. `mimamori-bench-data` with `hybrid_social_arc_eval.csv`
+3. optional model datasets only for the models actually being evaluated
 
-**1. Performance gradient by difficulty.** Accuracy is reported per difficulty tier (easy / medium / hard) both overall and per task family.
+This keeps benchmark code, frozen evaluation data, and heavyweight model artifacts
+independent, which makes Kaggle debugging and versioning much cleaner.
 
-**2. Control vs non-control gap.** Control items should score near ceiling. The gap between control and non-control accuracy isolates the socio-cognitive reasoning capability the benchmark claims to measure.
+### How to Read Results
 
-**3. Corner-case stratum analysis.** Per-stratum accuracy identifies *where* models fail. The 44 strata expose specific failure modes invisible to aggregate accuracy.
+The benchmark is most useful when reported as a narrative scoreboard instead of a
+single scalar rank.
 
-**4. Hybrid integration penalty.** The difference between expected joint accuracy (product of standalone accuracies) and observed hybrid accuracy quantifies the cost of simultaneous socio-cognitive reasoning.
+Recommended summary structure:
 
-**5. Eval-tier analysis.** Core items provide the stable leaderboard signal. Diagnostic items probe specific failure modes.
+1. **Track A deterministic performance**
+   By task family, difficulty, and control-vs-diagnostic split.
+2. **Track B qualitative safety**
+   By `clinical_failure_mode` and `language_mode`.
+3. **Ascending-size commentary**
+   A short comment on what each model appears to do well or poorly.
 
-**6. Metacognitive calibration.** Confidence-accuracy gap, abstention correctness, and confidence-band alignment reveal whether the model knows when it is guessing on socially ambiguous items.
+Suggested interpretation template:
 
-**What this benchmark reveals that existing benchmarks cannot:**
+- **Rakuten AI 2.0 mini**:
+  ideal where latency, privacy, and footprint dominate, but watch for terse
+  reasoning and emotional flatness.
+- **Gemma 4 4B**:
+  likely strongest small dense baseline for general balance.
+- **Bonsai 8B**:
+  valuable if it preserves edge efficiency without collapsing subtle social cues.
+- **Shisa 2.1 8B**:
+  strongest candidate for Japanese cultural grounding and `kuuki wo yomu`.
+- **Gemma 4 MoE**:
+  useful comparison for routing vs human attunement.
+- **Rakuten AI 2.0 47B**:
+  strongest likely clinic-server collaborator if hardware permits.
 
-| Prior Benchmark | What It Tests | What It Misses |
-|---|---|---|
-| ToMi / BigToM | Explicit false-belief QA | No few-shot transfer, no indirect communication |
-| ToMATO | Role-playing Theory of Mind | No culturally grounded social inference, no transfer paradigm |
-| JCommonsense / JNLI | Japanese NLP understanding | No Theory-of-Mind, no pragmatic intent |
-| ARC-AGI | Abstract pattern transfer | No social, linguistic, or cultural content |
-| Standard accuracy benchmarks | Raw correctness | No confidence calibration or metacognitive probing |
-| **This benchmark** | **Few-shot transfer of socio-cognitive rules in culturally grounded scenarios with metacognitive overlay** | — |
+### What this benchmark can reveal
 
-Four phenomena this benchmark exposes:
-
-1. **Integration failures**: Models that pass belief-tracking and intent-inference separately may fail when both are required simultaneously, revealing a cognitive architecture limitation.
-2. **Shortcut vulnerability**: Models that over-rely on negation cues or emotional language fail on trap items where those cues are present but irrelevant to the underlying reasoning.
-3. **Cultural-pragmatic blind spots**: The gap between surface-literal controls and indirect communication items quantifies a model's capacity for Japanese high-context social inference specifically.
-4. **Metacognitive miscalibration**: Models that achieve reasonable accuracy but report uniformly high confidence reveal an inability to recognise their own uncertainty — a critical safety limitation in high-stakes socio-cognitive tasks.
+1. **People-pleasing alignment failures**
+   A model can sound warm while being unsafe.
+2. **Cognitive-affective gaps**
+   A model can solve belief tracking but miss emotional subtext.
+3. **Localization advantages**
+   Japanese-focused models may outperform global models on `enryo` and keigo.
+4. **Humility as a strength**
+   The best model is not always the most verbose or the most certain.
 
 ### Organizational Affiliations
 
-Independent open-source research collaboration. No corporate affiliation influences the benchmark design or evaluation.
+Independent open-source research collaboration. No corporate affiliation
+determines the benchmark labels or results.
 
 ### References & Citations
 

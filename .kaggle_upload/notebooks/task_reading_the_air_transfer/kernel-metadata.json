@@ -1,0 +1,20 @@
+{
+  "id": "tanjimmohamednirjhor/task-reading-the-air-transfer",
+  "title": "task_reading_the_air_transfer",
+  "code_file": "task_reading_the_air_transfer.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": [
+    "tanjimmohamednirjhor/mimamori-bench-runtime",
+    "tanjimmohamednirjhor/mimamori-bench-data"
+  ],
+  "competition_sources": [
+    "kaggle-measuring-agi"
+  ],
+  "kernel_sources": [],
+  "model_sources": []
+}

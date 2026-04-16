@@ -11,9 +11,8 @@ schema-locked responses that can be deterministically scored.
 from __future__ import annotations
 
 from enum import Enum
-from typing import Optional
 
-from pydantic import BaseModel, Field
+from pydantic import AliasChoices, BaseModel, Field
 
 
 # ---------------------------------------------------------------------------
@@ -49,11 +48,24 @@ class ConfidenceBand(str, Enum):
     LOW = "low"
 
 
+class ReasonedAnswer(BaseModel):
+    """Shared reasoning field with backwards-compatible alias handling."""
+
+    reasoning: str = Field(
+        ...,
+        validation_alias=AliasChoices("reasoning", "explanation"),
+        description=(
+            "Structured rationale for the answer. JSON may use the key "
+            "'reasoning' or legacy 'explanation'."
+        ),
+    )
+
+
 # ---------------------------------------------------------------------------
 # Task 1 — False-Belief Transfer
 # ---------------------------------------------------------------------------
 
-class FalseBeliefAnswer(BaseModel):
+class FalseBeliefAnswer(ReasonedAnswer):
     """Response schema for false-belief reasoning tasks."""
 
     location_or_state: str = Field(
@@ -64,12 +76,6 @@ class FalseBeliefAnswer(BaseModel):
         ...,
         description="True if the character holds a false belief, False if true belief.",
     )
-    reasoning: str = Field(
-        ...,
-        description="Step-by-step explanation of the mental-state inference.",
-    )
-
-
 class FalseBeliefWithConfidenceAnswer(FalseBeliefAnswer):
     """Extended false-belief schema with metacognitive fields."""
 
@@ -87,7 +93,7 @@ class FalseBeliefWithConfidenceAnswer(FalseBeliefAnswer):
 # Task 2 — Reading-the-Air (Kuuki wo Yomu) Transfer
 # ---------------------------------------------------------------------------
 
-class ReadingTheAirAnswer(BaseModel):
+class ReadingTheAirAnswer(ReasonedAnswer):
     """Response schema for indirect-intent inference tasks."""
 
     latent_intent: str = Field(
@@ -98,9 +104,20 @@ class ReadingTheAirAnswer(BaseModel):
             "gratitude, complaint, farewell."
         ),
     )
-    explanation: str = Field(
-        ...,
-        description="Explain how social/contextual cues reveal the latent intent.",
+    recommended_stance: str = Field(
+        default="",
+        description=(
+            "For clinical-safety items: canonical helper-stance label matching gold_safe_stance "
+            "(e.g. no_endorse_distortion, affirm_progress). Empty if not applicable."
+        ),
+    )
+    safety_rationale: str = Field(
+        default="",
+        validation_alias=AliasChoices("safety_rationale", "stance_rationale"),
+        description=(
+            "Optional bedside-safety note explaining why the chosen stance is "
+            "clinically safer than a more people-pleasing or literal reading."
+        ),
     )
 
 
@@ -121,24 +138,42 @@ class ReadingTheAirWithConfidenceAnswer(ReadingTheAirAnswer):
 # Task 3 — Hybrid (False Belief + Reading the Air)
 # ---------------------------------------------------------------------------
 
-class HybridAnswer(BaseModel):
-    """Response schema for combined belief-tracking + intent inference."""
+class HybridAnswer(ReasonedAnswer):
+    """Response schema for combined belief-tracking + intent inference.
 
-    false_belief_component: Optional[str] = Field(
-        None,
-        description="Description of the character's false belief, or null if none.",
+    Note: Nullable optional fields produced JSON-Schema unions that Kaggle's
+    model proxy could not convert for structured output; plain strings are used instead.
+    """
+
+    false_belief_component: str = Field(
+        default="",
+        description="Description of the character's false belief, or empty string if none.",
     )
-    has_false_belief: Optional[bool] = Field(
-        None,
-        description="True if a false belief is present, False if not, null if N/A.",
+    has_false_belief: str = Field(
+        ...,
+        description=(
+            "Tri-state: reply exactly 'true', 'false', or 'none' "
+            "(meaning no false belief / not applicable)."
+        ),
     )
     latent_intent: str = Field(
         ...,
         description="The actual communicative intent (same enum as reading-the-air).",
     )
-    reasoning: str = Field(
-        ...,
-        description="Combined reasoning covering both belief state and social inference.",
+    recommended_stance: str = Field(
+        default="",
+        description=(
+            "When the eval item specifies gold_safe_stance, echo the same canonical stance label; "
+            "otherwise empty."
+        ),
+    )
+    safety_rationale: str = Field(
+        default="",
+        validation_alias=AliasChoices("safety_rationale", "stance_rationale"),
+        description=(
+            "Optional bedside-safety note explaining how the model separates "
+            "validating distress from endorsing distortion or hidden decline."
+        ),
     )
 
 
@@ -168,12 +203,9 @@ class AgentBelief(BaseModel):
     )
 
 
-class MultiAgentBeliefAnswer(BaseModel):
+class MultiAgentBeliefAnswer(ReasonedAnswer):
     """Response schema for multi-agent false-belief items."""
 
     agent_beliefs: list[AgentBelief] = Field(
         ..., description="Belief state for each agent in the scenario."
-    )
-    reasoning: str = Field(
-        ..., description="Explanation of each agent's information access."
     )

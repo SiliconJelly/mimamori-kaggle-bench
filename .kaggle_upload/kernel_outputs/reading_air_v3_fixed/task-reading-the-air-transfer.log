@@ -1,0 +1,31 @@
+[{"stream_name":"stdout","time":9.643781631,"data":"Using eval CSV: /kaggle/input/datasets/tanjimmohamednirjhor/mimamori-bench-data/hybrid_social_arc_eval.csv\n"}
+,{"stream_name":"stdout","time":9.643857463,"data":"Reading-the-air items to evaluate: 33\n"}
+,{"stream_name":"stderr","time":11.338522748,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":11.338570399,"data":"  File \"\u003cstring\u003e\", line 1, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":11.338575234,"data":"  File \"/benchmarks/.venv/lib/python3.11/site-packages/papermill/execute.py\", line 131, in execute_notebook\n"}
+,{"stream_name":"stderr","time":11.339244318,"data":"    raise_for_execution_errors(nb, output_path)\n"}
+,{"stream_name":"stderr","time":11.339260815,"data":"  File \"/benchmarks/.venv/lib/python3.11/site-packages/papermill/execute.py\", line 251, in raise_for_execution_errors\n"}
+,{"stream_name":"stderr","time":11.339431665,"data":"    raise error\n"}
+,{"stream_name":"stderr","time":11.339613758,"data":"papermill.exceptions.PapermillExecutionError: \n"}
+,{"stream_name":"stderr","time":11.339621385,"data":"---------------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":11.339625282,"data":"Exception encountered at \"In [4]\":\n"}
+,{"stream_name":"stderr","time":11.339629003,"data":"---------------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":11.339632482,"data":"AssertionError                            Traceback (most recent call last)\n"}
+,{"stream_name":"stderr","time":11.339635925,"data":"Cell In[4], line 1\n"}
+,{"stream_name":"stderr","time":11.339639684,"data":"----\u003e 1 assert reading_the_air_transfer in globals(), (\n"}
+,{"stream_name":"stderr","time":11.339643889,"data":"      2     \"Run the import cell above first, or use Run All.\"\n"}
+,{"stream_name":"stderr","time":11.33964764,"data":"      3 )\n"}
+,{"stream_name":"stderr","time":11.339651083,"data":"      4 import sys\n"}
+,{"stream_name":"stderr","time":11.339654397,"data":"      5 from pathlib import Path\n"}
+,{"stream_name":"stderr","time":11.339657606,"data":"\n"}
+,{"stream_name":"stderr","time":11.339661593,"data":"AssertionError: Run the import cell above first, or use Run All.\n"}
+,{"stream_name":"stderr","time":11.339665345,"data":"\n"}
+,{"stream_name":"stderr","time":13.669294427,"data":"/benchmarks/.venv/lib/python3.11/site-packages/traitlets/traitlets.py:2930: FutureWarning: --Exporter.preprocessors=[\"remove_papermill_header.RemovePapermillHeader\"] for containers is deprecated in traitlets 5.0. You can pass `--Exporter.preprocessors item` ... multiple times to add items to a list.\n"}
+,{"stream_name":"stderr","time":13.669330262,"data":"  warn(\n"}
+,{"stream_name":"stderr","time":13.684701381,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":13.997454039,"data":"[NbConvertApp] Writing 77654 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":16.198119849,"data":"/benchmarks/.venv/lib/python3.11/site-packages/traitlets/traitlets.py:2930: FutureWarning: --Exporter.preprocessors=[\"nbconvert.preprocessors.ExtractOutputPreprocessor\"] for containers is deprecated in traitlets 5.0. You can pass `--Exporter.preprocessors item` ... multiple times to add items to a list.\n"}
+,{"stream_name":"stderr","time":16.198154284,"data":"  warn(\n"}
+,{"stream_name":"stderr","time":16.214250842,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":17.077675528,"data":"[NbConvertApp] Writing 331732 bytes to __results__.html\n"}
+]
