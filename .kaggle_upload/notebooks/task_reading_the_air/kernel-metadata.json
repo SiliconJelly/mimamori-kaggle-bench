@@ -1,0 +1,25 @@
+{
+  "id": "tanjimmohamednirjhor/task-mimamori-reading-air",
+  "title": "task mimamori reading air",
+  "code_file": "task-mimamori-reading-air.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": [
+    "tanjimmohamednirjhor/mimamori-bench-runtime",
+    "tanjimmohamednirjhor/mimamori-bench-data"
+  ],
+  "competition_sources": [
+    "kaggle-measuring-agi"
+  ],
+  "kernel_sources": [],
+  "model_sources": [
+    "tanjimmohamednirjhor/medgemma-4b-it-gguf/pyTorch/bf16/1",
+    "tanjimmohamednirjhor/bonsai-8b-gguf/pyTorch/gguf/1",
+    "tanjimmohamednirjhor/shisa-v2-1-8b-gguf/pyTorch/iq4-nl/1",
+    "tanjimmohamednirjhor/rakuten-ai-2-0-8x7b-gguf/pyTorch/iq1-m/1"
+  ]
+}

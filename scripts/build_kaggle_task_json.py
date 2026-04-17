@@ -133,14 +133,14 @@ def main() -> None:
     task_meta = SRC[i_t4:]
 
     specs = [
-        ("false_belief_transfer", "Few-shot false-belief reasoning.", HEADER + FALSE_BELIEF_CLASSES + shared + task_fb),
-        ("reading_the_air_transfer", "Few-shot high-context Japanese intent inference.", HEADER + FALSE_BELIEF_CLASSES + shared + task_rta),
-        ("hybrid_social_arc", "Combined belief tracking + intent inference.", HEADER + FALSE_BELIEF_CLASSES + shared + task_hyb),
-        ("metacognitive_social", "Metacognitive overlay: confidence + abstention.", HEADER + FALSE_BELIEF_CLASSES + shared + task_meta),
+        ("false_belief", "false_belief_transfer", "Few-shot false-belief reasoning.", HEADER + FALSE_BELIEF_CLASSES + shared + task_fb),
+        ("reading_the_air", "reading_the_air_transfer", "Few-shot high-context Japanese intent inference.", HEADER + FALSE_BELIEF_CLASSES + shared + task_rta),
+        ("hybrid_social_arc", "hybrid_social_arc", "Combined belief tracking + intent inference.", HEADER + FALSE_BELIEF_CLASSES + shared + task_hyb),
+        ("metacognitive_social", "metacognitive_social", "Metacognitive overlay: confidence + abstention.", HEADER + FALSE_BELIEF_CLASSES + shared + task_meta),
     ]
-    for name, desc, definition in specs:
-        path = ROOT / f"{name}.task.json"
-        obj = {"versionNumber": 1, "name": name, "description": desc, "definition": definition}
+    for filename, task_name, desc, definition in specs:
+        path = ROOT / f"{filename}.task.json"
+        obj = {"versionNumber": 1, "name": task_name, "description": desc, "definition": definition}
         path.write_text(json.dumps(obj, indent=2), encoding="utf-8")
         print(f"Wrote {path}")
 

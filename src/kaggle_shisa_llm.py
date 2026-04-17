@@ -8,6 +8,12 @@ from typing import Any
 MODEL_ID = "shisa-ai/shisa-v2.1-qwen3-8b"
 
 
+def _hf_kw(hf_token: str | bool | None) -> dict[str, str | bool]:
+    if isinstance(hf_token, str) and hf_token.strip():
+        return {"token": hf_token.strip()}
+    return {"token": True}
+
+
 def resolve_local_shisa_path() -> str | None:
     """If the model snapshot is attached under /kaggle/input, return its directory."""
     root = os.environ.get("SHISA_LOCAL_DIR")
@@ -16,12 +22,14 @@ def resolve_local_shisa_path() -> str | None:
     kaggle_input = "/kaggle/input"
     if not os.path.isdir(kaggle_input):
         return None
-    for name in os.listdir(kaggle_input):
-        p = os.path.join(kaggle_input, name)
-        if not os.path.isdir(p):
+    hits: list[str] = []
+    for dirpath, _dirs, files in os.walk(kaggle_input):
+        if "config.json" not in files:
             continue
-        if "shisa" in name.lower() and os.path.isfile(os.path.join(p, "config.json")):
-            return p
+        if "shisa" in dirpath.lower():
+            hits.append(dirpath)
+    if hits:
+        return max(hits, key=len)
     return None
 
 
@@ -81,6 +89,7 @@ def load_shisa_kbench_llm(
     model_id: str = MODEL_ID,
     local_model_path: str | None = None,
     max_new_tokens: int = 1024,
+    hf_token: str | bool | None = None,
 ) -> ShisaKbenchLLM:
     """Load Shisa with 4-bit quantisation (fits Kaggle T4/P100)."""
     try:
@@ -99,12 +108,14 @@ def load_shisa_kbench_llm(
         bnb_4bit_compute_dtype=torch.bfloat16,
         bnb_4bit_quant_type="nf4",
     )
-    tok = AutoTokenizer.from_pretrained(path, trust_remote_code=True)
-    model = AutoModelForCausalLM.from_pretrained(
-        path,
-        quantization_config=bnb,
-        device_map="auto",
-        trust_remote_code=True,
-    )
+    tok_kw = {"trust_remote_code": True, **_hf_kw(hf_token)}
+    tok = AutoTokenizer.from_pretrained(path, **tok_kw)
+    model_kw = {
+        "quantization_config": bnb,
+        "device_map": "auto",
+        "trust_remote_code": True,
+        **_hf_kw(hf_token),
+    }
+    model = AutoModelForCausalLM.from_pretrained(path, **model_kw)
     display = model_id if path == model_id else path
     return ShisaKbenchLLM(model, tok, name=display, max_new_tokens=max_new_tokens)

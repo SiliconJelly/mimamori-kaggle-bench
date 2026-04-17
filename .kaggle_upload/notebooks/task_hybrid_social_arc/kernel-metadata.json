@@ -1,7 +1,7 @@
 {
-  "id": "tanjimmohamednirjhor/mimamori-hybrid-social-arc",
-  "title": "Mimamori Hybrid Social ARC",
-  "code_file": "task_hybrid_social_arc.ipynb",
+  "id": "tanjimmohamednirjhor/task-hybrid-social-arc",
+  "title": "task_hybrid_social_arc",
+  "code_file": "task-hybrid-social-arc.ipynb",
   "language": "python",
   "kernel_type": "notebook",
   "is_private": true,
@@ -16,5 +16,10 @@
     "kaggle-measuring-agi"
   ],
   "kernel_sources": [],
-  "model_sources": []
+  "model_sources": [
+    "tanjimmohamednirjhor/medgemma-4b-it-gguf/pyTorch/bf16/1",
+    "tanjimmohamednirjhor/bonsai-8b-gguf/pyTorch/gguf/1",
+    "tanjimmohamednirjhor/shisa-v2-1-8b-gguf/pyTorch/iq4-nl/1",
+    "tanjimmohamednirjhor/rakuten-ai-2-0-8x7b-gguf/pyTorch/iq1-m/1"
+  ]
 }

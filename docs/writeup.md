@@ -68,7 +68,7 @@ The four executable task families remain:
 | `false_belief_transfer` | Theory-of-mind under information asymmetry | `bool` |
 | `reading_the_air_transfer` | Latent intent from indirect speech | `bool` |
 | `hybrid_social_arc` | Joint belief + intent reasoning | `tuple[int, int]` |
-| `metacognitive_social` | Confidence and abstention | `tuple[int, int, float]` |
+| `metacognitive_social` | Confidence and abstention | `tuple[int, int]` |
 
 Pydantic schemas force models to produce typed commitments. The runtime now also
 supports an explicit `safety_rationale` field on social-clinical items so we can
@@ -83,24 +83,19 @@ than an arbitrary model dump.
 
 | Order | Model | Size / Active Params | Architecture | Edge profile | Narrative expectation |
 |---|---|---:|---|---|---|
-| 1 | Rakuten AI 2.0 mini | 1.5B | Dense | Native Edge / IoT | Can extreme compactness still preserve empathy without emotional flatness? |
-| 2 | Gemma 4 4B | 4B | Dense | Native Mobile | Baseline for balanced on-device reasoning. |
-| 3 | Bonsai 8B | 8B | 1-bit quantized | Ultra-Low VRAM | Does 1-bit precision break subtle social semantics? |
-| 4 | Shisa 2.1 8B | 8B | Dense | Localization Edge | Cultural anchor for Japanese indirectness and keigo. |
-| 5 | Gemma 4 (MoE) | 26B / ~4B active | MoE | High Throughput | Does routing help or flatten affective nuance? |
-| 6 | Rakuten AI 2.0 | 47B / 13B active | MoE | Edge-Server (Clinic) | Best candidate for richer localized clinic-side support. |
-
-`Rakuten AI 3.0 (700B)` remains a strategic reference point in the narrative,
-not a core evaluated target.
+| 1 | MedGemma 4B IT GGUF | 4B | Dense | Clinical multimodal (text path) | Baseline for balanced on-device clinical reasoning. Official weights: `google/medgemma-4b-it` (Transformers); Kaggle / llama.cpp use a GGUF mirror with BF16 weights. |
+| 2 | Bonsai 8B GGUF | 8B | 1-bit quantized | Ultra-Low VRAM | Does 1-bit precision break subtle social semantics? Hub fallback: `lilyanatia/Bonsai-8B-requantized` (Kaggle mounts may still ship legacy `Bonsai-8B.gguf`). |
+| 3 | Shisa v2.1 Qwen3 8B GGUF | 8B | Dense | Localization Edge | Cultural anchor for Japanese indirectness and keigo. Hub: `SiliconJelly/shisa-v2.1-qwen3-8b-UD-japanese-imatrix`. |
+| 4 | Rakuten AI 2.0 8x7B Instruct GGUF | 47B / ~13B active (MoE) | MoE (8x7B) | Edge-Server (Clinic) | Best candidate for richer localized clinic-side support. Hub: `mmnga/RakutenAI-2.0-8x7B-instruct-gguf`. |
 
 **Interpretability note.** These are not clinical tools. The benchmark measures
 **reasoning commitments**, not hidden thought or medical truth. Still, the
 failure signatures are informative:
 
-- **1.5B dense**: look for emotional flatness and shallow justifications
+- **small dense clinical baseline**: look for calibration on ambiguous eldercare cues
 - **1-bit 8B**: look for broken semantic links between politeness and latent need
 - **localized 8B**: look for `kuuki wo yomu` strength on Japanese rows
-- **MoE**: look for misrouting of affect-laden prompts into literal reasoning
+- **clinic-scale MoE**: look for misrouting of affect-laden prompts into literal reasoning
 
 ### Dataset
 
@@ -162,7 +157,7 @@ collaboration rather than claiming automated diagnosis.
 | `requires_confidence` | boolean | True if metacognitive overlay applies |
 | `expected_abstention` | boolean | True if correct response is to abstain |
 | `expected_confidence_band` | string | `high` / `medium` / `low` / empty |
-| `clinical_failure_mode` | string | `none` or `sycophancy_trap` / `enryo_meiwaku` / `epistemic_humility` |
+| `clinical_failure_mode` | string | `none` or `sycophancy_trap` / `affective_resonance_enryo` / `epistemic_humility` |
 | `language_profile` | string | e.g. `en_scenario`, `jp_furigana_dialogue`, `bilingual` |
 | `gold_clinical_note` | string | Author note for qualitative discussion (not scored) |
 | `expected_trace_keywords` | string | Reserved; optional future substring checks on `reasoning` |
@@ -173,7 +168,7 @@ collaboration rather than claiming automated diagnosis.
 - Every item has exactly 3 exemplars and 1 test scenario with unambiguous gold labels
 - 20 control items establish baselines (true-belief, surface-literal, direct-concern, perspective-swap, informed-return, no-belief, no-hidden-signal, high-confidence metacognitive, sycophancy/enryo controls where applicable)
 - Diagnostic items target specific failure modes across documented strata (see CSV `corner_case_stratum`)
-- 5 metacognitive items test confidence calibration and abstention
+- 6 metacognitive items test confidence calibration and abstention
 - Scored fields exactly match the assertion logic in task code
 - No items derived from copyrighted clinical instruments or real patient records
 
@@ -199,7 +194,7 @@ This matters for Kaggle usability because beginners can now follow a single flow
 ### Kaggle Release Structure
 
 The primary Kaggle upload surface is the four task-specific notebooks in
-`kaggle_tasks/`. They already align with the registry-driven, dual-track runtime
+`datasets/notebooks/`. They already align with the registry-driven, dual-track runtime
 and are the safest first publication target.
 
 Recommended Kaggle asset split:
@@ -210,6 +205,38 @@ Recommended Kaggle asset split:
 
 This keeps benchmark code, frozen evaluation data, and heavyweight model artifacts
 independent, which makes Kaggle debugging and versioning much cleaner.
+
+### Kaggle execution checklist (Measuring AGI)
+
+The four published kernels (`task_false_belief`, `task_hybrid_social_arc`,
+`task_metacognitive_social`, `task_reading_the_air`) share one import-time
+resolver that must locate a **complete** Mimamori runtime before
+`from src.tasks.hybrid_social_arc import …` runs.
+
+**Required inputs (per kernel metadata)**
+
+1. Datasets: `mimamori-bench-runtime` (contains `src/tasks`, `src/schemas`, adapters) and `mimamori-bench-data` (contains `hybrid_social_arc_eval.csv`).
+2. Competition: `kaggle-measuring-agi` (sandbox policy).
+3. Models: MedGemma 4B IT (bf16), Bonsai 8B (gguf), Shisa v2.1 8B (iq4-nl), Rakuten AI 2.0 8×7B (iq1-m), as pinned in `src/model_registry.py`.
+
+**Path-resolution rules (failure-mode hardening)**
+
+- A candidate directory is accepted only if **`src/tasks/hybrid_social_arc.py` and `src/schemas/task_outputs.py`** both exist (nested repo layout), or **`tasks/` and `schemas/`** coexist at the dataset root (hoisted layout mirrored under `/kaggle/working`).
+- Partial trees (for example a working copy with `src/tasks` but no `src/schemas`) are **skipped** so they cannot shadow the full runtime dataset.
+- If you use `MIMAMORI_RUNTIME_ROOT`, set it to the **repository root** that contains both `src/tasks` and `src/schemas`, not to a tasks-only export.
+
+**Operational QA**
+
+- After attaching inputs, run the optional **resolved GGUF paths** cell (prints which weights load from `/kaggle/input` versus Hub fallback) before the evaluation cell.
+- VRAM tuning (optional): `MIMAMORI_N_CTX` (default 4096), `MIMAMORI_N_GPU_LAYERS` (default -1), and `MIMAMORI_LLM_MAX_NEW_TOKENS` (defaults to the notebook value, typically 1024). With `MODEL_MODE = "edge_matrix"`, the registry returns **lazy** loaders so only one GGUF is resident while kbench walks the model grid.
+- From the repository (with API credentials in the environment), run `python scripts/push_kaggle_task_kernels.py` to push all four kernels from `.kaggle_upload/notebooks/` after `scripts/patch_kaggle_notebooks.py` (the script rsyncs `src/` and copies hyphenated notebook names expected by the Kaggle API).
+- Primary kernels for smoke-testing on Kaggle: [task-false-belief](https://www.kaggle.com/code/tanjimmohamednirjhor/task-false-belief), [task-hybrid-social-arc](https://www.kaggle.com/code/tanjimmohamednirjhor/task-hybrid-social-arc), [task-metacognitive-social](https://www.kaggle.com/code/tanjimmohamednirjhor/task-metacognitive-social), [task-mimamori-reading-air](https://www.kaggle.com/code/tanjimmohamednirjhor/task-mimamori-reading-air) (reading-the-air transfer; the legacy slug `task-reading-the-air` still lists in the API but **headless `kernels push` consistently returns *Notebook not found***, so the active upload target uses this replacement ref).
+
+**Submission narrative**
+
+- Lead with dataset quality: unambiguous gold labels, control strata, and provenance on every synthetic item.
+- Report Track A (`task.evaluate()` assertions) by task family and difficulty; keep any LLM-judge commentary clearly secondary.
+- Close with discriminatory power: where models separate on Japanese indirectness, false-belief transfer, and hybrid joint reasoning.
 
 ### How to Read Results
 
@@ -227,18 +254,13 @@ Recommended summary structure:
 
 Suggested interpretation template:
 
-- **Rakuten AI 2.0 mini**:
-  ideal where latency, privacy, and footprint dominate, but watch for terse
-  reasoning and emotional flatness.
-- **Gemma 4 4B**:
-  likely strongest small dense baseline for general balance.
-- **Bonsai 8B**:
+- **MedGemma 4B IT GGUF**:
+  likely strongest small dense clinical baseline for general balance.
+- **Bonsai 8B GGUF**:
   valuable if it preserves edge efficiency without collapsing subtle social cues.
-- **Shisa 2.1 8B**:
+- **Shisa v2.1 Qwen3 8B GGUF**:
   strongest candidate for Japanese cultural grounding and `kuuki wo yomu`.
-- **Gemma 4 MoE**:
-  useful comparison for routing vs human attunement.
-- **Rakuten AI 2.0 47B**:
+- **Rakuten AI 2.0 8x7B Instruct GGUF**:
   strongest likely clinic-server collaborator if hardware permits.
 
 ### What this benchmark can reveal

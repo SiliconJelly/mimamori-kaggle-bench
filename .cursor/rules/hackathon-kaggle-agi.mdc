@@ -33,9 +33,9 @@ This repository is a submission for the Kaggle "Measuring Progress Toward AGI" c
 
 ## File conventions
 
-- Seed data: `data/seed/*.jsonl` (one JSON object per line, with provenance fields)
-- Eval data: `data/processed/*.csv` (flattened for `task.evaluate()`)
+- Seed data: `datasets/data/seed/*.jsonl` (one JSON object per line, with provenance fields)
+- Eval data: `datasets/data/processed/*.csv` (flattened for `task.evaluate()`)
 - Tasks: `src/tasks/*.py` (importable modules with `@kbench.task` functions)
 - Schemas: `src/schemas/*.py` (Pydantic `BaseModel` classes)
-- Notebook: `notebooks/*.ipynb` (interleaved markdown + code, publication-ready)
-- Writeup: `docs/writeup.md` (Kaggle template sections)
+- Kaggle notebooks: `datasets/notebooks/*.ipynb` (interleaved markdown + code, publication-ready)
+- Writeup and manifest: `docs/*.md` (Kaggle template sections, upload checklist)

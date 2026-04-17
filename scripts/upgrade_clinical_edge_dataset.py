@@ -17,8 +17,8 @@ from typing import Any
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
-CSV_PATH = ROOT / "data/processed/hybrid_social_arc_eval.csv"
-SEED_PATH = ROOT / "data/seed/hybrid_social_arc_seed.jsonl"
+CSV_PATH = ROOT / "datasets" / "data" / "processed" / "hybrid_social_arc_eval.csv"
+SEED_PATH = ROOT / "datasets" / "data" / "seed" / "hybrid_social_arc_seed.jsonl"
 
 NEW_COLUMNS = {
     "scenario_domain": "eldercare_dialogue",

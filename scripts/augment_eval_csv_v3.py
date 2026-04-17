@@ -9,7 +9,7 @@ from pathlib import Path
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
-CSV_PATH = ROOT / "data/processed/hybrid_social_arc_eval.csv"
+CSV_PATH = ROOT / "datasets" / "data" / "processed" / "hybrid_social_arc_eval.csv"
 
 
 def main() -> None:
