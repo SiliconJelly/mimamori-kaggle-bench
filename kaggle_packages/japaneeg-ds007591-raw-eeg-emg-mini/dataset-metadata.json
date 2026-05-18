@@ -1,0 +1,11 @@
+{
+  "title": "JapanEEG ds007591 Raw EEG/EMG Mini: 5-Word BCI Speech Dataset",
+  "id": "tanjimnirjhor/japaneeg-ds007591-raw-eeg-emg-mini",
+  "licenses": [
+    {
+      "name": "CC-BY-4.0"
+    }
+  ],
+  "subtitle": "Raw BIDS EEG/EMG subset from ARAYA JapanEEG for BCI command-decoding and medical LLM safety testing",
+  "description": "A raw BIDS-preserved mini subset of JapanEEG Dataset 01 / OpenNeuro ds007591. Includes 128-channel EEG with EMG/EOG metadata for a 5-word Japanese color-command speech task. Intended for EEG/BCI research, Kaggle starter notebooks, RAG benchmarking, and medical LLM safety evaluation. Not for diagnosis, re-identification, or mind-reading claims."
+}

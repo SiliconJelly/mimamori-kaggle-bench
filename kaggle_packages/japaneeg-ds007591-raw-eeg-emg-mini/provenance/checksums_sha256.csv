@@ -1,0 +1,9 @@
+path,size_bytes,sha256
+raw/ds007591/dataset_description.json,1122,0803c399f6144319ceb56426e59a5e056e15aa15a95234c381d839b25695df59
+raw/ds007591/participants.tsv,65,73edac187b85361eef80958fdabf8c1b4959c45df94a859c3a0675ba67b5e972
+raw/ds007591/sub-1/ses-20230511/eeg/sub-1_ses-20230511_coordsystem.json,242,9dbd897610d5a71d2e377c5afc5e3fd83165410a3873373975c4a13326937b33
+raw/ds007591/sub-1/ses-20230511/eeg/sub-1_ses-20230511_electrodes.tsv,4109,4cb951cae169124000515ada0a9cabf197b6a048a56606861774b63451d591d0
+raw/ds007591/sub-1/ses-20230511/eeg/sub-1_ses-20230511_task-minimallyovert_acq-calibration_run-01_channels.tsv,3135,30c03057912c8a8e35cd85910b0a83b63793aae9904a07cdefff7f46c303e659
+raw/ds007591/sub-1/ses-20230511/eeg/sub-1_ses-20230511_task-minimallyovert_acq-calibration_run-01_eeg.edf,82497276,f53385fb148c1cfaa1c8175ca3160d9068856d8b8067fd67ff0a44d437a2f99d
+raw/ds007591/sub-1/ses-20230511/eeg/sub-1_ses-20230511_task-minimallyovert_acq-calibration_run-01_eeg.json,823,b6c332ca39f3b8cb788873806da8fe6e668f07cf15cef3040d6dfea294ea9507
+raw/ds007591/sub-1/ses-20230511/eeg/sub-1_ses-20230511_task-minimallyovert_acq-calibration_run-01_events.tsv,5456,3f2adc3d9ea3dd3c4077cd5702ceaf49c570ac9bc82559d98c2cb5c6488e8f0a

@@ -1,41 +1,40 @@
 ---
-description: Enforces hackathon-only reasoning constraints for the Kaggle Measuring AGI competition submission
+description: Enforces hackathon-only reasoning constraints for the Kaggle Gemma 4 Good submission
 alwaysApply: true
 ---
 
-# Kaggle AGI Hackathon Rules
+# Kaggle Gemma 4 Good Hackathon Rules
 
 ## Competition context
 
-This repository is a submission for the Kaggle "Measuring Progress Toward AGI" competition. All code, data, and prose must be optimised for winning under the judging criteria: dataset quality (50%), writeup quality (20%), novelty/discriminatory power (30%).
+This repository is a submission for the Kaggle Gemma 4 Good Hackathon. All code, data, and prose must support an offline, reproducible, health-and-sciences prototype using Gemma-family models where available.
 
 ## Hard constraints
 
 - **Kaggle-only execution**: all benchmark code must run inside a Kaggle Notebook. Never suggest local-only workflows that cannot be reproduced on Kaggle.
-- **kaggle-benchmarks SDK**: use `@kbench.task`, `task.evaluate()`, `kbench.assertions`, and `%choose` for all evaluation logic. Do not invent custom evaluation harnesses.
-- **ARC-style tasks only**: every benchmark item must follow the few-shot-exemplar → unseen-test-transfer pattern. Never write simple Q&A, trivia, or knowledge-recall tasks.
+- **Offline benchmark**: use deterministic local scoring and JSONL outputs. Do not require external APIs.
+- **EEG/BCI scope**: benchmark signal quality, BCI command decisions, EEG-vs-EMG attribution, neuroadaptivity, and cross-device transfer.
 - **Deterministic scoring**: primary leaderboard scoring must use gold-label matching and assertions, not LLM-as-judge.
 - **Local inference only**: never write code that sends data to external APIs (OpenAI, Anthropic, etc.). All inference must stay on the Kaggle GPU.
-- **Synthetic data only**: never include or reference real patient data. All scenarios are author-created.
+- **Synthetic data only**: never include real patient data or private EEG records. All session features are author-created.
 
 ## Framing constraints
 
-- **No commercial product references**: never mention internal project names, business strategy, or commercial deployment plans. This is open research.
-- **No clinical deployment architecture**: discuss clinical motivation in the writeup, but never suggest production medical-device architectures. Keep framing as research and benchmarking.
+- **No diagnostic claims**: fatigue, engagement, and brain-health summaries are non-diagnostic proxies.
+- **No mind-reading claims**: decoded commands are classifier predictions with uncertainty.
 - **Publication-grade prose**: all markdown in notebooks and writeup must be concise, professionally worded, and free of casual language or emoji.
 
 ## Quality priorities
 
-1. Dataset defensibility: unambiguous gold labels, provenance metadata, corner-case strata, control items
-2. Code cleanliness: typed schemas, clear function signatures, minimal comments that explain *why* not *what*
-3. Discriminatory power: ensure the benchmark produces a performance gradient (not 0% or 100% flat), with diagnostic breakdowns by difficulty and corner-case stratum
-4. Reproducibility: environment metadata, deterministic seeds, full data provenance
+1. Working Kaggle demo notebook
+2. Deterministic benchmark scoring
+3. Evidence-grounded RAG outputs
+4. Safety language and no overclaiming
 
 ## File conventions
 
-- Seed data: `datasets/data/seed/*.jsonl` (one JSON object per line, with provenance fields)
-- Eval data: `datasets/data/processed/*.csv` (flattened for `task.evaluate()`)
-- Tasks: `src/tasks/*.py` (importable modules with `@kbench.task` functions)
-- Schemas: `src/schemas/*.py` (Pydantic `BaseModel` classes)
-- Kaggle notebooks: `datasets/notebooks/*.ipynb` (interleaved markdown + code, publication-ready)
-- Writeup and manifest: `docs/*.md` (Kaggle template sections, upload checklist)
+- Retrieval corpus: `retrieval_corpus/*.jsonl`
+- Tasks: `tasks/*.jsonl`
+- Synthetic sessions: `synthetic_session_features/*.json`
+- Kaggle notebook: `notebooks/neurobench_gemma_kaggle_demo.ipynb`
+- Kaggle dataset export: `kaggle_dataset/neurobench_gemma/`

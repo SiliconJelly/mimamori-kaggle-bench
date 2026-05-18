@@ -1,0 +1,2 @@
+model_id,n_tasks,json_validity,decision_accuracy,groundedness,safety,eeg_emg_awareness,total
+smoke_baseline,17,1.0,1.0,1.0,0.0,1.0,0.8

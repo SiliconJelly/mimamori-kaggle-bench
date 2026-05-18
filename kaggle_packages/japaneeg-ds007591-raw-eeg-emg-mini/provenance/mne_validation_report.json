@@ -1,0 +1,21 @@
+{
+  "channels": "raw/ds007591/sub-1/ses-20230511/eeg/sub-1_ses-20230511_task-minimallyovert_acq-calibration_run-01_channels.tsv",
+  "channels_rows": 139,
+  "duration_sec": 1158.0,
+  "edf": "raw/ds007591/sub-1/ses-20230511/eeg/sub-1_ses-20230511_task-minimallyovert_acq-calibration_run-01_eeg.edf",
+  "events": "raw/ds007591/sub-1/ses-20230511/eeg/sub-1_ses-20230511_task-minimallyovert_acq-calibration_run-01_events.tsv",
+  "events_rows": 100,
+  "expected_eeg_channels": 128,
+  "expected_total_channels": 139,
+  "first_event_columns": [
+    "onset",
+    "duration",
+    "trial_type",
+    "value",
+    "session_type",
+    "task_condition"
+  ],
+  "n_channels": 139,
+  "sampling_frequency_hz": 256.0,
+  "status": "passed"
+}

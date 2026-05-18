@@ -1,0 +1,35 @@
+{
+  "author": "NeuroBench-Gemma authors",
+  "classifier": {
+    "chance": 0.2,
+    "confidence": 0.44,
+    "online_condition_accuracy": 0.3,
+    "prediction": "yellow"
+  },
+  "condition": "silent_command",
+  "derivation_notes": "Author-created cross-device transfer scenario; no real participant data.",
+  "device": {
+    "eeg_channels": 8,
+    "emg_channels": 0,
+    "eog_channels": 0,
+    "name": "consumer-headband synthetic"
+  },
+  "features": {
+    "alpha_suppression": "moderate",
+    "artifact_level": "medium",
+    "bad_channels": [
+      "AF7"
+    ],
+    "cognitive_load": "high",
+    "engagement": "medium",
+    "eog_activity": "unknown",
+    "facial_emg": "unknown",
+    "fatigue_proxy": "stable",
+    "jaw_emg": "unknown",
+    "temporal_consistency": "unstable"
+  },
+  "license": "CC-BY-4.0",
+  "participant_profile": "synthetic_transfer_A",
+  "session_id": "session_004",
+  "source_type": "synthetic"
+}

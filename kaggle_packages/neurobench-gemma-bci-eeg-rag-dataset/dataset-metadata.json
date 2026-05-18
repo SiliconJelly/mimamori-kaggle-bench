@@ -1,0 +1,11 @@
+{
+  "title": "NeuroBench-Gemma: EEG/BCI RAG Dataset for Medical LLM Safety",
+  "id": "tanjimnirjhor/neurobench-gemma-bci-eeg-rag-dataset",
+  "licenses": [
+    {
+      "name": "CC-BY-4.0"
+    }
+  ],
+  "subtitle": "Kaggle-native EEG/BCI benchmark with JapanEEG-derived evidence, safety tasks, and NeuroChat-style chatbot demo",
+  "description": "A compact EEG/BCI RAG benchmark for testing whether Gemma-style models can safely reason over EEG/EMG-derived evidence. Includes derived JapanEEG ds007591 summaries, synthetic neuroadaptive sessions, benchmark questions, deterministic scoring, and a Kaggle notebook demo. Research and education only; not for diagnosis or mind-reading claims."
+}

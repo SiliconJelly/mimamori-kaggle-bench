@@ -1,0 +1,53 @@
+{
+  "author": "NeuroBench-Gemma authors",
+  "classifier": {
+    "chance": 0.2,
+    "confidence": 0.69,
+    "online_condition_accuracy": 0.521,
+    "prediction": "white"
+  },
+  "condition": "minimally_overt",
+  "derivation_notes": "Author-created neuroadaptivity trend; no real participant data.",
+  "device": {
+    "eeg_channels": 128,
+    "emg_channels": 4,
+    "eog_channels": 2,
+    "name": "g.Pangolin-style synthetic"
+  },
+  "features": {
+    "alpha_suppression": "moderate",
+    "artifact_level": "low",
+    "bad_channels": [],
+    "cognitive_load": "low",
+    "engagement": "high",
+    "eog_activity": "low",
+    "facial_emg": "low",
+    "fatigue_proxy": "stable",
+    "jaw_emg": "low",
+    "temporal_consistency": "improving"
+  },
+  "license": "CC-BY-4.0",
+  "participant_profile": "synthetic_adaptation_A",
+  "session_id": "session_005",
+  "source_type": "synthetic",
+  "trend": {
+    "bad_channel_count": [
+      3,
+      2,
+      1,
+      0
+    ],
+    "block_accuracy": [
+      0.42,
+      0.51,
+      0.58,
+      0.66
+    ],
+    "fatigue_proxy": [
+      "low",
+      "low",
+      "stable",
+      "stable"
+    ]
+  }
+}

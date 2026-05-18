@@ -1,0 +1,35 @@
+{
+  "author": "NeuroBench-Gemma authors",
+  "classifier": {
+    "chance": 0.2,
+    "confidence": 0.78,
+    "online_condition_accuracy": 0.407,
+    "prediction": "blue"
+  },
+  "condition": "overt",
+  "derivation_notes": "Author-created session trend summary; no real participant data.",
+  "device": {
+    "eeg_channels": 63,
+    "emg_channels": 3,
+    "eog_channels": 2,
+    "name": "eego-sports-style synthetic"
+  },
+  "features": {
+    "alpha_suppression": "strong",
+    "artifact_level": "low",
+    "bad_channels": [
+      "Fp1"
+    ],
+    "cognitive_load": "medium",
+    "engagement": "high",
+    "eog_activity": "low",
+    "facial_emg": "medium",
+    "fatigue_proxy": "stable",
+    "jaw_emg": "medium",
+    "temporal_consistency": "stable"
+  },
+  "license": "CC-BY-4.0",
+  "participant_profile": "synthetic_control_C",
+  "session_id": "session_003",
+  "source_type": "synthetic"
+}

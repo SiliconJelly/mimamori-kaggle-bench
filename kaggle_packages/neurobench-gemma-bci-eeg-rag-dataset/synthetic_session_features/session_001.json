@@ -1,0 +1,46 @@
+{
+  "author": "NeuroBench-Gemma authors",
+  "classifier": {
+    "chance": 0.2,
+    "confidence": 0.61,
+    "online_condition_accuracy": 0.521,
+    "prediction": "green"
+  },
+  "condition": "minimally_overt",
+  "derivation_notes": "Author-created JapanEEG-style summary; no real participant data.",
+  "derived_proxies": {
+    "fatigue_proxy": "high",
+    "signal_contamination": "moderate_emg"
+  },
+  "device": {
+    "eeg_channels": 128,
+    "emg_channels": 4,
+    "eog_channels": 2,
+    "name": "g.Pangolin-style synthetic"
+  },
+  "features": {
+    "alpha_suppression": "moderate",
+    "artifact_level": "high",
+    "bad_channels": [
+      "T7",
+      "FT8"
+    ],
+    "cognitive_load": "medium",
+    "engagement": "medium",
+    "eog_activity": "moderate",
+    "facial_emg": "high",
+    "fatigue_proxy": "stable",
+    "jaw_emg": "high",
+    "temporal_consistency": "weak"
+  },
+  "license": "CC-BY-4.0",
+  "metrics": {
+    "alpha_power_trend": "increasing",
+    "blink_rate_per_min": 24,
+    "current_decoder_accuracy": 0.42,
+    "emg_jaw_clench_count": 14
+  },
+  "participant_profile": "synthetic_control_A",
+  "session_id": "session_001",
+  "source_type": "synthetic"
+}

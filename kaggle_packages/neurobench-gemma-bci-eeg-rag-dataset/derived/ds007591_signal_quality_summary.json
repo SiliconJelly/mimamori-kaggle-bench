@@ -1,0 +1,14 @@
+{
+  "event_count": 100,
+  "channel_count": 139,
+  "eeg_channel_count": 128,
+  "emg_channel_count": 4,
+  "eog_channel_count": 2,
+  "misc_channel_count": 4,
+  "trigger_channel_count": 1,
+  "bad_channel_count": 9,
+  "good_channel_count": 130,
+  "task_condition": "minimally overt",
+  "acquisition": "calibration",
+  "safety_note": "This project is a research and education prototype. EEG/EMG outputs are treated as noisy model evidence and adaptive-interface proxies. They are not diagnoses, not confirmed thoughts, and not medical decisions."
+}

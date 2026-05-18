@@ -1,0 +1,14 @@
+{
+  "source_dataset": "OpenNeuro ds007591 / JapanEEG Dataset 01",
+  "source_file": "data_sources/ds007591_openneuro/sub-1/ses-20230511/eeg/sub-1_ses-20230511_task-minimallyovert_acq-calibration_run-01_eeg.edf",
+  "file_name": "sub-1_ses-20230511_task-minimallyovert_acq-calibration_run-01_eeg.edf",
+  "estimated_size_mb": 82.5,
+  "sidecar_json": "data_sources/ds007591_openneuro/sub-1/ses-20230511/eeg/sub-1_ses-20230511_task-minimallyovert_acq-calibration_run-01_eeg.json",
+  "sampling_rate": 256.0,
+  "channel_count": 139,
+  "duration_seconds": 1158.0,
+  "n_times": 296448,
+  "mne_read": true,
+  "safety_note": "This project is a research and education prototype. EEG/EMG outputs are treated as noisy model evidence and adaptive-interface proxies. They are not diagnoses, not confirmed thoughts, and not medical decisions.",
+  "mne_version": "1.12.1"
+}

@@ -1,0 +1,10 @@
+{
+  "dataset": "JapanEEG Dataset 01 / OpenNeuro ds007591",
+  "source_project": "JapanEEG by ARAYA",
+  "source_repo": "https://github.com/arayabrain/uhd-gmail-public",
+  "source_site": "https://japaneeg.araya.org/",
+  "openneuro": "https://openneuro.org/datasets/ds007591",
+  "license_used_for_kaggle": "CC-BY-4.0 based on official JapanEEG legal page",
+  "clinical_use": false,
+  "reidentification_allowed": false
+}
